@@ -1,0 +1,60 @@
+name: Release STDIO MCP Server (Self-Contained Win-x64)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional tag name if creating/updating a GitHub Release manually (leave blank for artifact only)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release-stdio:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore solution
+        run: dotnet restore DigitalAiAgilityMcp.sln
+
+      - name: Build and run tests
+        run: dotnet test DigitalAiAgilityMcp.sln -c Release --no-restore
+
+      - name: Publish self-contained STDIO Release (win-x64)
+        shell: pwsh
+        run: .\scripts\publish-stdio-release.ps1 -Runtime win-x64 -Configuration Release
+
+      - name: Upload STDIO release ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalAi.Agility.Mcp.Stdio-win-x64
+          path: publish/DigitalAi.Agility.Mcp.Stdio-win-x64.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            publish/DigitalAi.Agility.Mcp.Stdio-win-x64.zip
+            docs/VISUAL_STUDIO_COPILOT_SETUP.md
+          body: |
+            ## Digital.ai Agility Scrum STDIO MCP Server (Self-Contained Windows x64)
+
+            Download **`DigitalAi.Agility.Mcp.Stdio-win-x64.zip`**, extract it, update `BaseUrl` and `AccessToken` in `appsettings.json`, and configure the `.exe` in Visual Studio GitHub Copilot.
+
+            - Contains `DigitalAi.Agility.Mcp.Stdio.exe`, `DigitalAi.Agility.Mcp.Stdio.dll` + bundled self-contained runtime DLLs, `appsettings.json`, and `VISUAL_STUDIO_COPILOT_SETUP.md` (no .NET runtime installation required).
+            - Full step-by-step Visual Studio instructions: [`docs/VISUAL_STUDIO_COPILOT_SETUP.md`](https://github.com/KeerthiRB/digital-ai-mcp/blob/main/docs/VISUAL_STUDIO_COPILOT_SETUP.md)

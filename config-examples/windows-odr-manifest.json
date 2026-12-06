@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "digitalai-agility-scrum",
+  "display_name": "Digital.ai Agility Scrum MCP (STDIO)",
+  "description": "Local Windows ODR STDIO MCP server for Digital.ai Agility Scrum workflows.",
+  "transport": {
+    "type": "stdio",
+    "command": "C:\\mcp\\DigitalAiAgilityStdio\\DigitalAi.Agility.Mcp.Stdio.exe",
+    "args": []
+  },
+  "environment": {
+    "AGILITY_BASE_URL": "https://wwwXX.agility.us.digital.ai/YourInstance",
+    "AGILITY_ACCESS_TOKEN": "1.REPLACE_WITH_YOUR_ACCESS_TOKEN"
+  }
+}

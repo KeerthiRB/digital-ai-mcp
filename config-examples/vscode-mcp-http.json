@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "agility-scrum-http": {
+      "type": "http",
+      "url": "http://localhost:5000/mcp",
+      "headers": {
+        "X-API-Key": "${input:mcp_api_key}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "mcp_api_key",
+      "type": "promptString",
+      "description": "Optional MCP HTTP API Key (leave blank if MCP_API_KEY is unset)",
+      "password": true
+    }
+  ]
+}

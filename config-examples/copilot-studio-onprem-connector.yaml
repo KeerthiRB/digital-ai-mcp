@@ -1,0 +1,29 @@
+swagger: "2.0"
+info:
+  title: Digital.ai Agility Scrum MCP Server
+  description: Streamable HTTP MCP server for Digital.ai Agility (VersionOne) bridged via Microsoft On-Premises Data Gateway for Copilot Studio and Microsoft 365 Copilot.
+  version: "1.0.0"
+host: intranet-mcp.corp.local:5000
+basePath: /
+schemes:
+  - http
+paths:
+  /mcp:
+    post:
+      summary: Digital.ai Agility MCP Streamable HTTP Endpoint
+      operationId: InvokeAgilityMcp
+      x-ms-agentic-protocol: mcp-streamable-1.0
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: Successful JSON-RPC MCP response
+# Note for Microsoft Power Platform On-Premises Data Gateway:
+# 1. Enable "Connect via on-premises data gateway" in the Custom Connector wizard.
+# 2. Because enabling the gateway hides API Key security in the Security tab, select "No authentication" on the Security tab.
+# 3. Under Definition -> Policies -> + New policy -> Set HTTP header (Operations: InvokeAgilityMcp, Action: Request):
+#    Header name: X-API-Key (matching MCP_API_KEY on DigitalAi.Agility.Mcp.Http)
+#    Header value: <your-shared-mcp-api-key>
+#    Optional read-only view: add another Set HTTP header policy for X-Access-Mode: Read

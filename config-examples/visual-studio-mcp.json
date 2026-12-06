@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/mcp.json",
+  "servers": {
+    "digitalai-agility-scrum": {
+      "type": "stdio",
+      "command": "C:\\mcp\\DigitalAiAgilityStdio\\DigitalAi.Agility.Mcp.Stdio.exe",
+      "args": []
+    }
+  }
+}

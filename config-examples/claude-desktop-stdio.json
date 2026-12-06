@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "digitalai-agility-scrum": {
+      "command": "C:\\mcp\\DigitalAiAgilityStdio\\DigitalAi.Agility.Mcp.Stdio.exe",
+      "args": [],
+      "env": {
+        "AGILITY_BASE_URL": "https://wwwXX.agility.us.digital.ai/YourInstance",
+        "AGILITY_ACCESS_TOKEN": "1.REPLACE_WITH_YOUR_ACCESS_TOKEN"
+      }
+    }
+  }
+}
