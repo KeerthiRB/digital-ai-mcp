@@ -75,7 +75,7 @@ dotnet test DigitalAiAgilityMcp.sln
 #### Ready-to-Use Self-Contained Windows Downloads (No Local Build or .NET SDK Required)
 - **Direct from Git (`prebuilt/stdio-win-x64/`):** Download [`DigitalAi.Agility.Mcp.Stdio.exe`](prebuilt/stdio-win-x64/DigitalAi.Agility.Mcp.Stdio.exe) + [`appsettings.json`](prebuilt/stdio-win-x64/appsettings.json) directly from the repo, update `BaseUrl` and `AccessToken`, and configure in Visual Studio GitHub Copilot.
 - **ZIP Release (`EXE + DLLs + appsettings.json`):** Download `DigitalAi.Agility.Mcp.Stdio-win-x64.zip` from [GitHub Releases](https://github.com/KeerthiRB/digital-ai-mcp/releases).
-- See the step-by-step Visual Studio guide: **[docs/VISUAL_STUDIO_COPILOT_SETUP.md](docs/VISUAL_STUDIO_COPILOT_SETUP.md)** (and sample config [config-examples/visual-studio-mcp.json](config-examples/visual-studio-mcp.json)).
+- See the step-by-step **VS Code & Visual Studio** setup guide: **[docs/VISUAL_STUDIO_COPILOT_SETUP.md](docs/VISUAL_STUDIO_COPILOT_SETUP.md)** (sample configs: [config-examples/vscode-mcp-stdio.json](config-examples/vscode-mcp-stdio.json) and [config-examples/visual-studio-mcp.json](config-examples/visual-studio-mcp.json)).
 
 #### Rebuilding the Self-Contained Release Locally (Maintainers Only)
 ```powershell

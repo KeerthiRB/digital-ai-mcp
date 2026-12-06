@@ -1,27 +1,9 @@
 {
   "servers": {
-    "agility-scrum-stdio": {
+    "digitalai-agility-scrum": {
       "type": "stdio",
-      "command": "dotnet",
-      "args": [
-        "run",
-        "--project",
-        "src/DigitalAi.Agility.Mcp.Stdio/DigitalAi.Agility.Mcp.Stdio.csproj"
-      ],
-      "env": {
-        "AGILITY_BASE_URL": "https://wwwXX.agility.us.digital.ai/YourInstance",
-        "AGILITY_ACCESS_TOKEN": "${input:agility_token}",
-        "AGILITY_USE_OAUTH_REST": "false",
-        "AGILITY_READ_ONLY": "false"
-      }
+      "command": "C:\\mcp\\DigitalAiAgilityStdio\\DigitalAi.Agility.Mcp.Stdio.exe",
+      "args": []
     }
-  },
-  "inputs": [
-    {
-      "id": "agility_token",
-      "type": "promptString",
-      "description": "Digital.ai Agility Access Token (starts with 1.)",
-      "password": true
-    }
-  ]
+  }
 }
