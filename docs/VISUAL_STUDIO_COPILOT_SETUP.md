@@ -14,21 +14,26 @@ This guide explains how to download the self-contained **Digital.ai Agility STDI
 
 ---
 
-## Step 1: Download and Extract the Release Package
+## Step 1: Download the Ready-to-Run EXE (No Local Build Required)
 
+You have **two zero-build download options**:
+
+### Option 1 (Fastest — Direct from Git Repo `prebuilt/stdio-win-x64/`)
+1. Open [`prebuilt/stdio-win-x64/`](https://github.com/KeerthiRB/digital-ai-mcp/tree/main/prebuilt/stdio-win-x64) in GitHub (or clone the repo).
+2. Download these **2 files** into a local folder such as `C:\mcp\DigitalAiAgilityStdio\`:
+   - `DigitalAi.Agility.Mcp.Stdio.exe` *(self-contained single-file Windows x64 executable — all .NET runtime DLLs bundled inside)*
+   - `appsettings.json`
+3. *(Important on Windows)* Unblock the downloaded `.exe` in PowerShell:
+   ```powershell
+   Unblock-File C:\mcp\DigitalAiAgilityStdio\DigitalAi.Agility.Mcp.Stdio.exe
+   ```
+
+### Option 2 (ZIP Package with EXE + DLLs from GitHub Releases)
 1. Go to the repository's **Releases** page:
    `https://github.com/KeerthiRB/digital-ai-mcp/releases`
 2. Download **`DigitalAi.Agility.Mcp.Stdio-win-x64.zip`** from the latest release.
-3. *(Important on Windows)* Right-click the downloaded `.zip` file → **Properties** → check **Unblock** → click **OK** (or run in PowerShell: `Unblock-File .\DigitalAi.Agility.Mcp.Stdio-win-x64.zip`).
-   - This prevents Windows SmartScreen / Mark-of-the-Web from blocking Visual Studio when it launches the `.exe`.
-4. Extract the contents into a stable folder with no spaces, for example:
-   ```text
-   C:\mcp\DigitalAiAgilityStdio\
-   ```
-5. Verify the extracted folder contains:
-   - `DigitalAi.Agility.Mcp.Stdio.exe`
-   - `DigitalAi.Agility.Mcp.Stdio.dll` (plus the bundled self-contained runtime `.dll` files)
-   - `appsettings.json`
+3. Right-click the `.zip` → **Properties** → check **Unblock** → **OK** (or run `Unblock-File .\DigitalAi.Agility.Mcp.Stdio-win-x64.zip`).
+4. Extract to `C:\mcp\DigitalAiAgilityStdio\`, which contains `DigitalAi.Agility.Mcp.Stdio.exe`, `DigitalAi.Agility.Mcp.Stdio.dll`, bundled runtime `.dll` files, and `appsettings.json`.
 
 ---
 

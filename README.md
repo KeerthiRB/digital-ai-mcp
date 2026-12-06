@@ -72,15 +72,19 @@ dotnet test DigitalAiAgilityMcp.sln
 
 ### 1. STDIO Server — Visual Studio & VS Code GitHub Copilot / Claude Desktop
 
-#### Ready-to-Use Self-Contained Windows Release (No .NET SDK Required)
-- End users can download `DigitalAi.Agility.Mcp.Stdio-win-x64.zip` from [GitHub Releases](https://github.com/KeerthiRB/digital-ai-mcp/releases), extract the `.exe`, `.dll`s, and `appsettings.json`, update `BaseUrl` and `AccessToken`, and connect directly to **Visual Studio GitHub Copilot (Agent mode)**.
+#### Ready-to-Use Self-Contained Windows Downloads (No Local Build or .NET SDK Required)
+- **Direct from Git (`prebuilt/stdio-win-x64/`):** Download [`DigitalAi.Agility.Mcp.Stdio.exe`](prebuilt/stdio-win-x64/DigitalAi.Agility.Mcp.Stdio.exe) + [`appsettings.json`](prebuilt/stdio-win-x64/appsettings.json) directly from the repo, update `BaseUrl` and `AccessToken`, and configure in Visual Studio GitHub Copilot.
+- **ZIP Release (`EXE + DLLs + appsettings.json`):** Download `DigitalAi.Agility.Mcp.Stdio-win-x64.zip` from [GitHub Releases](https://github.com/KeerthiRB/digital-ai-mcp/releases).
 - See the step-by-step Visual Studio guide: **[docs/VISUAL_STUDIO_COPILOT_SETUP.md](docs/VISUAL_STUDIO_COPILOT_SETUP.md)** (and sample config [config-examples/visual-studio-mcp.json](config-examples/visual-studio-mcp.json)).
 
-#### Building the Self-Contained Release Locally
+#### Rebuilding the Self-Contained Release Locally (Maintainers Only)
 ```powershell
+# Refresh prebuilt/stdio-win-x64/ (single-file self-contained EXE + appsettings.json)
+.\scripts\publish-stdio-release.ps1 -SingleFile
+
+# Or build publish/DigitalAi.Agility.Mcp.Stdio-win-x64.zip (EXE + DLLs + appsettings.json)
 .\scripts\publish-stdio-release.ps1
 ```
-This builds `Release` (`win-x64`, `--self-contained true`, `PublishSingleFile=false`) into `publish/DigitalAi.Agility.Mcp.Stdio-win-x64/` and packages `publish/DigitalAi.Agility.Mcp.Stdio-win-x64.zip` containing `DigitalAi.Agility.Mcp.Stdio.exe`, `DigitalAi.Agility.Mcp.Stdio.dll`, runtime DLLs, `appsettings.json`, and `VISUAL_STUDIO_COPILOT_SETUP.md`.
 
 *(For VS Code, copy [`config-examples/vscode-mcp-stdio.json`](config-examples/vscode-mcp-stdio.json) into `.vscode/mcp.json`. For Claude Desktop, see [`config-examples/claude-desktop-stdio.json`](config-examples/claude-desktop-stdio.json).)*
 
